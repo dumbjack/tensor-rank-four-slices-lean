@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv.Arxiv0805_3777.isGenericRank_four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "definition_names": [
+    "Arxiv.Arxiv0805_3777.IsGenericRank"
+  ]
+}

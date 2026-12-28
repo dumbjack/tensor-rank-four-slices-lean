@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Generic Complex CP Rank of 4 × m × m Tensors in Lean 4
+  description: "Lean 4 / Mathlib formalization proving that the generic complex CP rank
+    of 4 x m x m tensors (m >= 3) is ceil(4m^2 / (2m + 2)) = 2m - 1 (Abo-Ottaviani-Peterson
+    2009 / Friedland 2012, arXiv:0805.3777 eq. (5.7))."
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.AG
+  - math.RA
+  msc2020:
+  - 14N07
+  - 15A69
+sources:
+- title: On the generic and typical ranks of 3-tensors
+  authors:
+  - Shmuel Friedland
+  location: Linear Algebra and its Applications, Vol. 436, pp. 478-497 (2012), https://doi.org/10.1016/j.laa.2011.05.008 (arXiv:0805.3777)
+  type: paper
+  relationship: formalizes
+  note: Equation (5.7) on the generic complex CP rank of 4 x m x m tensors.
+- title: Induction for secant varieties of Segre varieties
+  authors:
+  - Hirotachi Abo
+  - Giorgio Ottaviani
+  - Chris Peterson
+  location: Transactions of the American Mathematical Society, Vol. 361, pp. 767-792 (2009), https://doi.org/10.1090/S0002-9947-08-04725-9
+  type: paper
+  relationship: references
+  note: Non-defectivity of secant varieties of Segre products P^3 x P^{m-1} x P^{m-1}.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Arxiv/0805.3777/TensorRank.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b/FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+  type: other
+  relationship: adapts
+  note: "Source of target statement: Arxiv.«0805.3777».isGenericRank_four."
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b/FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+  relationship: adapts
+  note: Adapted isGenericRank_four from upstream commit da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b.
+status:
+  scope: Complete Lean 4 formalization by Gemini Neon of Arxiv.Arxiv0805_3777.isGenericRank_four (0 sorry in Solution.lean; Challenge.lean intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao (@dumbjack) directed the project, established the research selection
+    criteria and maintains the repository. Gemini Neon generated and refined the Lean
+    formalization. The proof was mechanically checked using Lean 4 and Mathlib. No
+    independent human review of the mathematical proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Arxiv.Arxiv0805_3777
+  statements:
+  - name: isGenericRank_four
+    status: exact
+    note: Exact theorem statement match verified against FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+      at commit da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b (namespace canonicalized from
+      Arxiv.«0805.3777» to Arxiv.Arxiv0805_3777 for leanexport canonical identifier compatibility).
